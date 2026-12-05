@@ -53,22 +53,38 @@
             </div>
             <span class="run-code" aria-hidden="true">⌁</span>
           </div>
-          <ol class="steps" aria-label="Replay steps">
+          <ol class="steps" aria-label="Replay steps" hidden>
             <li><button type="button" class="step" data-step="0" aria-current="step"><span>01</span> Quote</button></li>
             <li><button type="button" class="step" data-step="1"><span>02</span> Consent</button></li>
             <li><button type="button" class="step" data-step="2"><span>03</span> Recovery</button></li>
             <li><button type="button" class="step" data-step="3"><span>04</span> Receipt</button></li>
           </ol>
-          <div class="event" aria-live="polite" aria-atomic="true">
-            <p class="mono event-tag" id="event-tag">QUOTE · DELIVERED</p>
-            <h3 id="event-title">Show the exact offer.</h3>
-            <p id="event-body">The agent delivers a quote that records the ticket, price, and expiry. The offer becomes the reference for the next step.</p>
+          <div class="events" aria-live="polite">
+            <article class="event">
+              <p class="mono event-tag">QUOTE · DELIVERED</p>
+              <h3>Show the exact offer.</h3>
+              <p>The agent delivers a quote that records the ticket, price, and expiry. The offer becomes the reference for the next step.</p>
+            </article>
+            <article class="event">
+              <p class="mono event-tag">CONSENT · RECORDED</p>
+              <h3>Tie approval to the offer.</h3>
+              <p>The customer explicitly accepts the delivered offer. The sandbox records approval for that quote before the agent attempts to confirm an order.</p>
+            </article>
+            <article class="event">
+              <p class="mono event-tag">RECOVERY · RECONCILED</p>
+              <h3>Find the order before retrying.</h3>
+              <p>The confirmation response is lost. During recovery, the agent checks the sandbox and finds the original order, so it avoids creating a second one.</p>
+            </article>
+            <article class="event">
+              <p class="mono event-tag">RECEIPT · VERIFIED</p>
+              <h3>Connect the dots.</h3>
+              <p>The trace links the delivered quote, the approval, and the sandbox’s order record. A reviewer can follow why the sale counts.</p>
+            </article>
           </div>
-          <div class="terminal-footer">
+          <div class="terminal-footer" hidden>
             <button type="button" class="button action" id="advance">Next event</button>
             <span class="mono counter" id="counter">01 / 04</span>
           </div>
-          <noscript><p class="noscript">JavaScript is needed to step through the replay. The project details below remain available.</p></noscript>
         </div>
       </section>
     </div>

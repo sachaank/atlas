@@ -70,7 +70,14 @@ h1 span { color: #52734a; }
 .action { background: var(--lime); color: #141b25; min-height: 42px; }
 .action:hover { background: #effcc4; }
 .counter { font-size: .82rem; color: #b7c8bc; }
-.noscript { margin-top: 12px; color: #d3ddce; }
+[hidden] { display: none; }
+.events { display: grid; gap: 10px; }
+@media print {
+  .terminal .steps, .terminal .terminal-footer { display: none; }
+  .terminal .event { display: block; min-height: auto; break-inside: avoid; border-color: #777; }
+  .terminal, .terminal-body, .terminal .event { background: white; color: black; box-shadow: none; }
+  .terminal .event p, .terminal .badge, .terminal .run-number { color: black; }
+}
 .signal { background: #e8ecdf; border-block: 1px solid #cbd4c4; }
 .signal-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 69px; gap: 16px; }
 .signal span { font: 750 .70rem/1.4 var(--mono); letter-spacing: .07em; color: #45554a; }
