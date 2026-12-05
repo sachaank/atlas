@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ee">
+  <meta name="description" content="ATLAS — Proof of Sale. An interactive look at a hackathon prototype for traceable agent transactions and recovery.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ATLAS — Proof of Sale">
+  <meta property="og:description" content="Follow an illustrative sale from quote to receipt. A project showcase by Sacha, a contributor to the ATLAS hackathon team.">
+  <title>ATLAS — Proof of Sale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="replay.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="ATLAS home">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span>ATLAS<small>PROOF OF SALE</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#replay">Replay</a>
+        <a href="#architecture">Architecture</a>
+        <a class="source" href="https://github.com/MyBora/girco">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="top" class="wrap hero">
+      <div class="intro">
+        <p class="eyebrow"><span class="slash"></span> GLOBAL CONNECT HACKATHON · 2026</p>
+        <h1>Proof<br>of <em>sale<span>.</span></em></h1>
+        <p class="lede">An agent can say it closed a sale. ATLAS asks it to show the receipt.</p>
+        <p class="description">A team-built prototype for tracking what an AI sales agent offered, what the customer approved, and whether the sandbox recorded an order.</p>
+        <div class="links">
+          <a class="button primary" href="#replay"><span class="play-icon" aria-hidden="true"></span> Try the replay</a>
+          <a class="button secondary" href="https://github.com/MyBora/girco/tree/feat/dashboard">View project code</a>
+        </div>
+      </div>
+      <section id="replay" class="terminal" aria-labelledby="replay-title">
+        <div class="terminal-top">
+          <span class="terminal-label"><i aria-hidden="true"></i> ATLAS / COMMAND CENTER</span>
+          <span class="badge">SIMULATION</span>
+        </div>
+        <div class="terminal-body">
+          <div class="run">
+            <div>
+              <p class="mono run-number">CASE 001 · TRANSACTION TRACE</p>
+              <h2 id="replay-title">One sale, four checks.</h2>
+            </div>
+            <span class="run-code" aria-hidden="true">⌁</span>
+          </div>
+          <ol class="steps" aria-label="Replay steps">
+            <li><button type="button" class="step" data-step="0" aria-current="step"><span>01</span> Quote</button></li>
+            <li><button type="button" class="step" data-step="1"><span>02</span> Consent</button></li>
+            <li><button type="button" class="step" data-step="2"><span>03</span> Recovery</button></li>
+            <li><button type="button" class="step" data-step="3"><span>04</span> Receipt</button></li>
+          </ol>
+          <div class="event" aria-live="polite" aria-atomic="true">
+            <p class="mono event-tag" id="event-tag">QUOTE · DELIVERED</p>
+            <h3 id="event-title">Show the exact offer.</h3>
+            <p id="event-body">The agent delivers a quote that records the ticket, price, and expiry. The offer becomes the reference for the next step.</p>
+          </div>
+          <div class="terminal-footer">
+            <button type="button" class="button action" id="advance">Next event</button>
+            <span class="mono counter" id="counter">01 / 04</span>
+          </div>
+          <noscript><p class="noscript">JavaScript is needed to step through the replay. The project details below remain available.</p></noscript>
+        </div>
+      </section>
+    </div>
+    <div class="signal" aria-label="Project scope">
+      <div class="wrap signal-inner"><span>THE ATLAS PRINCIPLE</span><p>Every action leaves evidence.</p><span>HACKATHON PROTOTYPE</span></div>
+    </div>
+    <section class="wrap architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-intro">
+        <p class="eyebrow"><span class="slash"></span> UNDER THE HOOD</p>
+        <h2 id="architecture-title">From conversation<br>to auditable action.</h2>
+        <p>The team built ATLAS for a fictional ticket market. The challenge ran in a sandbox with simulated voice, WhatsApp, and email.</p>
+      </div>
+      <div class="rules">
+        <article><span aria-hidden="true">01</span><div><h3>Keep the thread.</h3><p>Carry the customer’s context across channels, and check contact permission before an outbound action.</p></div></article>
+        <article><span aria-hidden="true">02</span><div><h3>Pin down the decision.</h3><p>Check that an offer matches the sandbox quote, and require customer approval before confirming the order.</p></div></article>
+        <article><span aria-hidden="true">03</span><div><h3>Account for failure.</h3><p>If a confirmation response is lost, check what the sandbox recorded. The dashboard connects the order to the events that led to it.</p></div></article>
+      </div>
+    </section>
+    <section class="contribution">
+      <div class="wrap credit">
+        <div>
+          <p class="eyebrow"><span class="slash"></span> TEAM PROJECT / CONTRIBUTOR SHOWCASE</p>
+          <h2>A window into the work.</h2>
+          <p>My contribution to ATLAS was the read-only Command Center dashboard. I opened the dashboard pull request so reviewers could follow a recorded order and compare the agent’s evidence with the sandbox record.</p>
+        </div>
+        <div class="credit-links">
+          <a class="button primary" href="https://github.com/MyBora/girco/pull/1">Read my dashboard PR</a>
+          <a class="button secondary" href="https://github.com/MyBora/girco/graphs/contributors">See contributors</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="mono"><strong>ATLAS</strong> / PROOF OF SALE</span>
+      <span>Showcase by <a href="https://github.com/sachaank">Sacha · @sachaank</a></span>
+      <a href="https://github.com/MyBora/girco">Team repository</a>
+    </div>
+  </footer>
+</body>
+</html>
